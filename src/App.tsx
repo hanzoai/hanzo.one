@@ -231,6 +231,12 @@ const isAccountRoute = (pathname: string) => {
     pathname === '/organization-profile';
 };
 
+const ConditionalChatWidget = () => {
+  const { pathname } = useLocation();
+  if (pathname === "/") return null;
+  return <GlobalChatWidget />;
+};
+
 const App = () => {
   return (
     <BrowserRouter>
@@ -243,8 +249,8 @@ const App = () => {
             <MarketingRoutes />
           )}
         </PageTransition>
-        {/* Global chat widget on all pages */}
-        <GlobalChatWidget />
+        {/* Global chat widget on secondary pages (flagship / stays pure monochrome) */}
+        <ConditionalChatWidget />
         {/* Easter egg - Konami code for secret menu */}
         <KonamiCode />
       </ThemeProvider>
