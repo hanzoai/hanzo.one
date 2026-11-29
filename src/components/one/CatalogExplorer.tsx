@@ -1,10 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Search, X } from "lucide-react";
+import { AppIcon, type AppIconId } from "@hanzo/products/app-icons";
 import {
   BETA_APPS_COUNT,
   CATALOG_APPS,
+  CATALOG_DISCLOSURES,
   CATALOG_SUITES,
   LIVE_APPS_COUNT,
+  PLATFORM_METRICS,
+  SUITE_TAGLINES,
   formatAppNumber,
   type AppStatus,
   type CatalogApp,
@@ -74,7 +78,9 @@ const CatalogExplorer: React.FC<CatalogExplorerProps> = ({ attribution }) => {
         app.suite.toLowerCase().includes(q) ||
         app.hip.toLowerCase().includes(q) ||
         formatAppNumber(app.number).includes(q) ||
-        app.summary.toLowerCase().includes(q)
+        app.tagline.toLowerCase().includes(q) ||
+        app.summary.toLowerCase().includes(q) ||
+        app.familiarAlternatives.some((alt) => alt.toLowerCase().includes(q))
       );
     });
   }, [query, suite, status]);
@@ -129,16 +135,17 @@ const CatalogExplorer: React.FC<CatalogExplorerProps> = ({ attribution }) => {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
-              11 Suites · 9 Apps Each · Canonical HIP Index
+              {PLATFORM_METRICS.suitesCount} Suites · {PLATFORM_METRICS.appsPerSuite} Apps Each · {PLATFORM_METRICS.hipsCount} HIPs
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#fafafa] sm:text-4xl leading-tight">
-              All 99 applications
+              All {CATALOG_APPS.length} applications
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-zinc-400 sm:text-base leading-relaxed">
-              Every first-party Hanzo app is tracked by an open specification (HIP).{" "}
-              <span className="text-zinc-200">{LIVE_APPS_COUNT} apps are live now</span>{" "}
-              across Hanzo hosts, and{" "}
-              <span className="text-zinc-200">{BETA_APPS_COUNT} are shipping through the progressive Beta</span>.
+              Every first-party Hanzo OS application ships with a canonical HIP
+              specification and its own first-party icon.{" "}
+              <span className="text-zinc-200">{LIVE_APPS_COUNT} apps are live today</span>{" "}
+              and{" "}
+              <span className="text-zinc-200">{BETA_APPS_COUNT} are rolling out through the progressive Beta</span>.
             </p>
           </div>
           <div className="font-mono text-xs text-zinc-400 md:text-right">
@@ -161,7 +168,7 @@ const CatalogExplorer: React.FC<CatalogExplorerProps> = ({ attribution }) => {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search 99 apps by name, suite, or HIP..."
+              placeholder="Search 99 apps by name, suite, category, or HIP..."
               aria-label="Search 99 Hanzo apps"
               className="h-10 w-full rounded-lg border border-zinc-800 bg-[#18181b] pl-10 pr-9 text-sm text-[#fafafa] placeholder:text-zinc-500 focus:border-zinc-600 focus:outline-none"
             />
@@ -185,7 +192,7 @@ const CatalogExplorer: React.FC<CatalogExplorerProps> = ({ attribution }) => {
             {(
               [
                 { value: "all", label: `All (${CATALOG_APPS.length})` },
-                { value: "live", label: `Live now (${LIVE_APPS_COUNT})` },
+                { value: "live", label: `Live (${LIVE_APPS_COUNT})` },
                 { value: "beta", label: `Beta (${BETA_APPS_COUNT})` },
               ] as const
             ).map((opt) => {
@@ -238,6 +245,24 @@ const CatalogExplorer: React.FC<CatalogExplorerProps> = ({ attribution }) => {
           })}
         </div>
 
+        {/* Active Suite Tagline Banner */}
+        {suite !== "All" && (
+          <div className="mt-5 flex flex-col gap-1 rounded-xl border border-zinc-800/90 bg-[#18181b]/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                {suite} Suite
+              </span>
+              <span className="text-sm font-medium text-[#fafafa]">
+                {SUITE_TAGLINES[suite]}
+              </span>
+            </div>
+            <span className="font-mono text-[11px] text-zinc-500">
+              {filteredApps.filter((a) => a.status === "live").length} Live ·{" "}
+              {filteredApps.filter((a) => a.status === "beta").length} Beta
+            </span>
+          </div>
+        )}
+
         {/* App Grid */}
         {filteredApps.length === 0 ? (
           <div className="mt-8 rounded-xl border border-zinc-800 bg-[#18181b] p-12 text-center">
@@ -273,17 +298,33 @@ const CatalogExplorer: React.FC<CatalogExplorerProps> = ({ attribution }) => {
               return (
                 <article
                   key={app.id}
+                  data-app-card={app.id}
+                  data-status={app.status}
                   className="flex flex-col justify-between rounded-xl border border-zinc-800/90 bg-[#18181b] p-4 transition-colors hover:border-zinc-700"
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-baseline gap-2 min-w-0">
-                        <span className="font-mono text-xs text-zinc-500 shrink-0">
-                          {formatAppNumber(app.number)}
-                        </span>
-                        <h3 className="truncate text-sm font-semibold text-[#fafafa] leading-snug">
-                          {app.name}
-                        </h3>
+                    <div className="flex items-start justify-between gap-2.5">
+                      <div className="flex items-start gap-3 min-w-0">
+                        <AppIcon
+                          id={app.id as AppIconId}
+                          size={36}
+                          framed
+                          theme="dark"
+                          className="shrink-0"
+                        />
+                        <div className="min-w-0">
+                          <div className="flex items-baseline gap-1.5 min-w-0">
+                            <span className="font-mono text-[11px] text-zinc-500 shrink-0">
+                              {formatAppNumber(app.number)}
+                            </span>
+                            <h3 className="truncate text-sm font-semibold text-[#fafafa] leading-snug">
+                              {app.name}
+                            </h3>
+                          </div>
+                          <p className="mt-0.5 truncate font-mono text-[11px] text-zinc-500">
+                            {app.suite}
+                          </p>
+                        </div>
                       </div>
 
                       {app.status === "live" ? (
@@ -301,11 +342,14 @@ const CatalogExplorer: React.FC<CatalogExplorerProps> = ({ attribution }) => {
                       )}
                     </div>
 
-                    <p className="mt-1 font-mono text-[11px] text-zinc-500">
-                      {app.suite}
+                    <p className="mt-3 text-xs font-medium text-zinc-200 leading-snug">
+                      {app.tagline}
                     </p>
-                    <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
                       {app.summary}
+                    </p>
+                    <p className="mt-2.5 font-mono text-[10px] leading-relaxed text-zinc-500">
+                      Category: {app.familiarAlternatives.join(" · ")}
                     </p>
                   </div>
 
@@ -347,6 +391,11 @@ const CatalogExplorer: React.FC<CatalogExplorerProps> = ({ attribution }) => {
             })}
           </div>
         )}
+
+        {/* Required Honest Disclosure for Category References */}
+        <p className="mt-6 text-[11px] leading-relaxed text-zinc-500">
+          Category references: {CATALOG_DISCLOSURES.familiarAlternatives}
+        </p>
       </div>
     </section>
   );

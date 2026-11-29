@@ -1,11 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { getAppIconSvg, hasAppIcon } from "@hanzo/products/app-icons";
 import {
   BETA_APPS_COUNT,
   CATALOG_APPS,
+  CATALOG_DISCLOSURES,
   CATALOG_SUITES,
+  CATALOG_SUITE_META,
+  CO_CREATION_PROGRAM,
   FOUNDERS_OFFER,
   LIVE_APPS_COUNT,
+  PLATFORM_METRICS,
+  SUITE_TAGLINES,
   formatAppNumber,
 } from "../src/data/catalog99.ts";
 import {
@@ -18,6 +24,7 @@ import {
 test("catalog contains exactly 99 unique apps across 11 suites (9 each)", () => {
   assert.equal(CATALOG_APPS.length, 99);
   assert.equal(CATALOG_SUITES.length, 11);
+  assert.equal(CATALOG_SUITE_META.length, 11);
 
   const ids = new Set();
   const hips = new Set();
@@ -36,30 +43,61 @@ test("catalog contains exactly 99 unique apps across 11 suites (9 each)", () => 
 
   for (const suite of CATALOG_SUITES) {
     assert.equal(suiteCounts.get(suite), 9, `suite ${suite} must have 9 apps`);
+    assert.ok(
+      SUITE_TAGLINES[suite] && SUITE_TAGLINES[suite].length >= 10,
+      `missing tagline for suite ${suite}`,
+    );
   }
 });
 
-test("every app has valid canonical details, app, and HIP URLs", () => {
+test("every app has canonical URLs, approved tagline, description, and category references", () => {
   for (const app of CATALOG_APPS) {
     assert.equal(app.detailsUrl, `https://hanzo.ai/${app.id}`);
     assert.equal(app.appUrl, `https://hanzo.app/${app.id}`);
+    assert.equal(app.contributeUrl, `https://hanzo.app/${app.id}?contribute=1`);
     assert.match(
       app.hipUrl,
       /^https:\/\/hips\.hanzo\.ai\/docs\/hip-\d{4}-[a-z0-9-]+$/,
       `invalid HIP URL for ${app.id}: ${app.hipUrl}`,
     );
+    assert.ok(app.tagline.length >= 6, `tagline too short for ${app.id}`);
     assert.ok(app.summary.length >= 20, `summary too short for ${app.id}`);
+    assert.ok(
+      Array.isArray(app.familiarAlternatives) && app.familiarAlternatives.length >= 1,
+      `missing category references for ${app.id}`,
+    );
     assert.equal(formatAppNumber(app.number).length, 2);
   }
+  assert.ok(CATALOG_DISCLOSURES.familiarAlternatives.includes("not a claim of verified feature parity"));
 });
 
-test("release status is truthful (live + beta = 99, never all live)", () => {
+test("all 99 apps map to 99 unique first-party SVG icons in @hanzo/products/app-icons", () => {
+  const uniqueSvgs = new Set();
+  for (const app of CATALOG_APPS) {
+    assert.equal(hasAppIcon(app.id), true, `missing first-party icon for ${app.id}`);
+    const svg = getAppIconSvg(app.id);
+    assert.ok(svg && svg.startsWith("<svg"), `invalid SVG for ${app.id}`);
+    uniqueSvgs.add(svg);
+  }
+  assert.equal(uniqueSvgs.size, 99, "all 99 app icons must be unique");
+});
+
+test("release status matches verified 10 Live / 89 Beta truth", () => {
+  assert.equal(LIVE_APPS_COUNT, 10);
+  assert.equal(BETA_APPS_COUNT, 89);
   assert.equal(LIVE_APPS_COUNT + BETA_APPS_COUNT, 99);
-  assert.ok(LIVE_APPS_COUNT > 0 && LIVE_APPS_COUNT < 99);
-  assert.ok(BETA_APPS_COUNT > 0);
   for (const app of CATALOG_APPS) {
     assert.ok(app.status === "live" || app.status === "beta");
   }
+});
+
+test("Open Intelligence OS metrics and Co-Scientist program match launch spec", () => {
+  assert.equal(PLATFORM_METRICS.hipsCount, 369);
+  assert.equal(PLATFORM_METRICS.appsCount, 99);
+  assert.equal(PLATFORM_METRICS.suitesCount, 11);
+  assert.equal(PLATFORM_METRICS.chainId, 36963);
+  assert.equal(CO_CREATION_PROGRAM.tagline, "Made for you. Built with you.");
+  assert.equal(CO_CREATION_PROGRAM.contributeUrl, "https://hanzo.ai/contribute");
 });
 
 test("Founders Edition terms and checkout link are accurate", () => {
