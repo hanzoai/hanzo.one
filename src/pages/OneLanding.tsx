@@ -34,13 +34,13 @@ const BETA_STEPS = [
     step: "02",
     title: "Pick your first 3 beta apps",
     description:
-      "Start with all 20 live apps today, then choose any 3 beta apps across the 11 suites to activate inside your Hanzo workspace.",
+      "Admitted members can start with up to three qualified beta apps as available in their Hanzo workspace.",
   },
   {
     step: "03",
     title: "Unlock +1 new beta app every day",
     description:
-      "Come back each day to unlock another app, test pre-release builds, file feedback directly against each app's HIP, and shape all 99 apps as they ship.",
+      "Unlock one more qualified beta app per day as available and share feedback on the apps you try.",
   },
 ] as const;
 
@@ -60,7 +60,7 @@ const COMPARISON_ROWS = [
   {
     feature: "99-app progressive Beta",
     free: "Standard waitlist",
-    founders: "Priority access (pick 3, +1/day)",
+    founders: "Priority admission",
     cloud: "Included with account",
   },
   {
@@ -134,11 +134,11 @@ const FAQS = [
   },
   {
     q: "Are all 99 apps live today?",
-    a: `No — we never label unshipped apps as GA. Today, ${LIVE_APPS_COUNT} apps are live across Hanzo hosts, and the remaining ${BETA_APPS_COUNT} are rolling out through the 99-app progressive Beta program. Every app card above displays an honest Live or Beta status badge alongside its HIP specification.`,
+    a: `HIP-1418 lists ${LIVE_APPS_COUNT} apps as live and ${BETA_APPS_COUNT} as beta-designated. Check the beta program for qualified apps available to your account.`,
   },
   {
     q: "How does the /beta progressive unlock work?",
-    a: "Visit hanzo.app/beta to join. You start with access to live apps, pick your first 3 beta apps to unlock immediately, and unlock +1 additional beta app every day as you explore, test, and share feedback. Founders Edition holders receive priority entry.",
+    a: "Visit hanzo.app/beta to apply and check availability. Admitted members can pick up to three qualified apps initially, then one more per day as available. Founders Edition holders receive priority admission.",
   },
   {
     q: "Can I run Hanzo apps without paying recurring cloud fees?",
@@ -436,13 +436,11 @@ const OneLanding: React.FC = () => {
                 Progressive Unlock · hanzo.app/beta
               </p>
               <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#fafafa] sm:text-4xl leading-tight">
-                Unlock the 99-app suite, one day at a time
+                Check beta availability
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-                Rather than shipping bloated monoliths behind closed doors,
-                Hanzo opens its 99-app roadmap progressively. Start with the{" "}
-                {LIVE_APPS_COUNT} live apps, pick your first 3 beta apps, and
-                unlock another every 24 hours.
+                Admitted members can start with up to three qualified beta apps, then
+                unlock one more per day as available.
               </p>
             </div>
 
@@ -573,7 +571,7 @@ const OneLanding: React.FC = () => {
                     {[
                       "All 99 first-party Hanzo apps as released",
                       "Named-user lifetime personal & commercial license",
-                      "Priority 99-app progressive Beta (pick 3, +1/day)",
+                      "Priority admission to the beta program",
                       "Native A2UI 1.0 Generative UI & local models",
                       "Excludes metered inference, hosted compute/storage, 3rd-party services & extra seats",
                     ].map((point) => (

@@ -55,8 +55,8 @@ test("every app has valid canonical details, app, and HIP URLs", () => {
 
 test("release status is truthful (live + beta = 99, never all live)", () => {
   assert.equal(LIVE_APPS_COUNT + BETA_APPS_COUNT, 99);
-  assert.ok(LIVE_APPS_COUNT > 0 && LIVE_APPS_COUNT < 99);
-  assert.ok(BETA_APPS_COUNT > 0);
+  assert.equal(LIVE_APPS_COUNT, 10);
+  assert.equal(BETA_APPS_COUNT, 89);
   for (const app of CATALOG_APPS) {
     assert.ok(app.status === "live" || app.status === "beta");
   }

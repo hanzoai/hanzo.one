@@ -136,9 +136,9 @@ const CatalogExplorer: React.FC<CatalogExplorerProps> = ({ attribution }) => {
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-zinc-400 sm:text-base leading-relaxed">
               Every first-party Hanzo app is tracked by an open specification (HIP).{" "}
-              <span className="text-zinc-200">{LIVE_APPS_COUNT} apps are live now</span>{" "}
-              across Hanzo hosts, and{" "}
-              <span className="text-zinc-200">{BETA_APPS_COUNT} are shipping through the progressive Beta</span>.
+              <span className="text-zinc-200">{LIVE_APPS_COUNT} apps are listed as live</span>{" "}
+              in HIP-1418, and{" "}
+              <span className="text-zinc-200">{BETA_APPS_COUNT} are beta-designated</span>.
             </p>
           </div>
           <div className="font-mono text-xs text-zinc-400 md:text-right">
@@ -185,8 +185,8 @@ const CatalogExplorer: React.FC<CatalogExplorerProps> = ({ attribution }) => {
             {(
               [
                 { value: "all", label: `All (${CATALOG_APPS.length})` },
-                { value: "live", label: `Live now (${LIVE_APPS_COUNT})` },
-                { value: "beta", label: `Beta (${BETA_APPS_COUNT})` },
+                { value: "live", label: `Listed live (${LIVE_APPS_COUNT})` },
+                { value: "beta", label: `Beta-designated (${BETA_APPS_COUNT})` },
               ] as const
             ).map((opt) => {
               const active = status === opt.value;
@@ -292,11 +292,11 @@ const CatalogExplorer: React.FC<CatalogExplorerProps> = ({ attribution }) => {
                             className="h-1.5 w-1.5 rounded-full bg-[#fafafa]"
                             aria-hidden="true"
                           />
-                          Live
+                          Listed live
                         </span>
                       ) : (
                         <span className="inline-flex shrink-0 items-center rounded-full border border-zinc-800 bg-zinc-900/80 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-400">
-                          Beta
+                          Beta-designated
                         </span>
                       )}
                     </div>

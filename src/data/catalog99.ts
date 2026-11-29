@@ -2,9 +2,8 @@
  * Canonical 99-App Hanzo Catalog.
  * Sourced verbatim from hanzoai/hips (origin/main:app-catalog.json) — 11 suites x 9 apps.
  *
- * Truthful release status:
- * - 'live': currently live across Hanzo hosts (hanzo.app / api.hanzo.ai / console.hanzo.ai / commerce.hanzo.ai)
- * - 'beta': shipping through the 99-app progressive Beta program at hanzo.app/beta (pick 3, unlock +1/day)
+ * Status mirrors the HIP-1418 catalog snapshot dated 2026-11-29.
+ * Beta designation is a catalog status. Check hanzo.app/beta for qualified releases.
  */
 
 export const CATALOG_SUITES = [
@@ -57,7 +56,7 @@ export const FOUNDERS_OFFER = {
   excludesSummary:
     "Metered AI inference, hosted compute, hosted storage, third-party services, and additional seats billed separately.",
   betaSummary:
-    "Includes priority access to the 99-app progressive Beta program (pick your first 3 beta apps, then unlock +1/day).",
+    "Includes priority beta admission. Admitted members can pick up to three qualified apps initially, then one more per day as available.",
 } as const;
 
 export const CATALOG_APPS: readonly CatalogApp[] = [
@@ -94,7 +93,7 @@ export const CATALOG_APPS: readonly CatalogApp[] = [
     "hipUrl": "https://hips.hanzo.ai/docs/hip-1210-agents-define-run-keep",
     "detailsUrl": "https://hanzo.ai/agents",
     "appUrl": "https://hanzo.app/agents",
-    "status": "live",
+    "status": "beta",
     "summary": "Orchestrate multi-agent fleets with bounded budgets, sandboxes, and MCP tools."
   },
   {
@@ -106,7 +105,7 @@ export const CATALOG_APPS: readonly CatalogApp[] = [
     "hipUrl": "https://hips.hanzo.ai/docs/hip-1211-ai-the-model-api",
     "detailsUrl": "https://hanzo.ai/models",
     "appUrl": "https://hanzo.app/models",
-    "status": "live",
+    "status": "beta",
     "summary": "Unified access to Enso, Zen open-weight models, Kai decisions, and 400+ models."
   },
   {
@@ -130,7 +129,7 @@ export const CATALOG_APPS: readonly CatalogApp[] = [
     "hipUrl": "https://hips.hanzo.ai/docs/hip-1147-search-hybrid-retrieval",
     "detailsUrl": "https://hanzo.ai/search",
     "appUrl": "https://hanzo.app/search",
-    "status": "live",
+    "status": "beta",
     "summary": "Low-latency web, code, and private corpus search for humans and agents."
   },
   {
@@ -634,7 +633,7 @@ export const CATALOG_APPS: readonly CatalogApp[] = [
     "hipUrl": "https://hips.hanzo.ai/docs/hip-1447-hanzo-terminal",
     "detailsUrl": "https://hanzo.ai/terminal",
     "appUrl": "https://hanzo.app/terminal",
-    "status": "beta",
+    "status": "live",
     "summary": "GPU-accelerated terminal with block history, command repair, and agent sessions."
   },
   {
@@ -658,7 +657,7 @@ export const CATALOG_APPS: readonly CatalogApp[] = [
     "hipUrl": "https://hips.hanzo.ai/docs/hip-1448-hanzo-api",
     "detailsUrl": "https://hanzo.ai/api",
     "appUrl": "https://hanzo.app/api",
-    "status": "live",
+    "status": "beta",
     "summary": "Unified OpenAI-compatible API gateway for models, Kai decisions, and tools."
   },
   {
@@ -706,7 +705,7 @@ export const CATALOG_APPS: readonly CatalogApp[] = [
     "hipUrl": "https://hips.hanzo.ai/docs/hip-1230-platform-the-container-plane",
     "detailsUrl": "https://hanzo.ai/cloud",
     "appUrl": "https://hanzo.app/cloud",
-    "status": "live",
+    "status": "beta",
     "summary": "Sovereign cloud console for GPUs, microVMs, Kubernetes, KMS, and telemetry."
   },
   {
@@ -730,7 +729,7 @@ export const CATALOG_APPS: readonly CatalogApp[] = [
     "hipUrl": "https://hips.hanzo.ai/docs/hip-1063-auto-flows-that-run-themselves",
     "detailsUrl": "https://hanzo.ai/auto",
     "appUrl": "https://hanzo.app/auto",
-    "status": "live",
+    "status": "beta",
     "summary": "Single-binary durable workflow automation with webhooks and 260+ connectors."
   },
   {
@@ -754,7 +753,7 @@ export const CATALOG_APPS: readonly CatalogApp[] = [
     "hipUrl": "https://hips.hanzo.ai/docs/hip-1250-integrations-the-connection-registry",
     "detailsUrl": "https://hanzo.ai/integrations",
     "appUrl": "https://hanzo.app/integrations",
-    "status": "live",
+    "status": "beta",
     "summary": "260+ native MCP connectors bridging SaaS tools, databases, and APIs."
   },
   {
@@ -838,7 +837,7 @@ export const CATALOG_APPS: readonly CatalogApp[] = [
     "hipUrl": "https://hips.hanzo.ai/docs/hip-1220-commerce-the-merchant-half",
     "detailsUrl": "https://hanzo.ai/commerce",
     "appUrl": "https://hanzo.app/commerce",
-    "status": "live",
+    "status": "beta",
     "summary": "Headless commerce engine for carts, catalogs, subscriptions, and checkout."
   },
   {
@@ -1066,7 +1065,7 @@ export const CATALOG_APPS: readonly CatalogApp[] = [
     "hipUrl": "https://hips.hanzo.ai/docs/hip-1462-hanzo-billing",
     "detailsUrl": "https://hanzo.ai/billing",
     "appUrl": "https://hanzo.app/billing",
-    "status": "live",
+    "status": "beta",
     "summary": "Subscriptions, usage-based metering, prorated upgrades, and invoicing."
   },
   {
@@ -1078,7 +1077,7 @@ export const CATALOG_APPS: readonly CatalogApp[] = [
     "hipUrl": "https://hips.hanzo.ai/docs/hip-0018-payment-processing-standard",
     "detailsUrl": "https://hanzo.ai/payments",
     "appUrl": "https://hanzo.app/payments",
-    "status": "live",
+    "status": "beta",
     "summary": "Card, Apple Pay, Google Pay, and stablecoin checkout infrastructure."
   },
   {
@@ -1102,7 +1101,7 @@ export const CATALOG_APPS: readonly CatalogApp[] = [
     "hipUrl": "https://hips.hanzo.ai/docs/hip-1405-unified-global-analytics",
     "detailsUrl": "https://hanzo.ai/insights",
     "appUrl": "https://hanzo.app/insights",
-    "status": "live",
+    "status": "beta",
     "summary": "First-party product analytics, funnel attribution, and event streams."
   },
   {
