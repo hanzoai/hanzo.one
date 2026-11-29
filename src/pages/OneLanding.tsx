@@ -12,8 +12,10 @@ import {
   BETA_APPS_COUNT,
   CATALOG_APPS,
   CATALOG_SUITES,
+  CO_CREATION_PROGRAM,
   FOUNDERS_OFFER,
   LIVE_APPS_COUNT,
+  PLATFORM_METRICS,
 } from "@/data/catalog99";
 import {
   buildFoundersCheckoutUrl,
@@ -33,14 +35,12 @@ const BETA_STEPS = [
   {
     step: "02",
     title: "Pick your first 3 beta apps",
-    description:
-      "Start with all 20 live apps today, then choose any 3 beta apps across the 11 suites to activate inside your Hanzo workspace.",
+    description: `Start with all ${LIVE_APPS_COUNT} live apps today, then choose any 3 beta apps across the ${CATALOG_SUITES.length} suites to activate inside your Hanzo workspace.`,
   },
   {
     step: "03",
     title: "Unlock +1 new beta app every day",
-    description:
-      "Come back each day to unlock another app, test pre-release builds, file feedback directly against each app's HIP, and shape all 99 apps as they ship.",
+    description: `Come back each day to unlock another app, test pre-release builds, file feedback directly against each app's HIP, and shape all ${CATALOG_APPS.length} apps as they ship.`,
   },
 ] as const;
 
@@ -93,7 +93,7 @@ const ARCHITECTURE_PROOFS = [
   {
     label: "HIP-0504",
     title: "One Cross-Platform Design System",
-    body: "Every app shares @hanzo/ui, @hanzo/gui, and semantic @hanzo/design tokens across web, desktop, and mobile.",
+    body: "Every app shares @hanzo/ui, @hanzo/gui, semantic @hanzo/design tokens, and 99 first-party icons across web, desktop, and mobile.",
     href: "https://ui.hanzo.ai",
     cta: "ui.hanzo.ai",
   },
@@ -113,17 +113,17 @@ const ARCHITECTURE_PROOFS = [
   },
   {
     label: "API.HANZO.AI",
-    title: "14 Live Cloud APIs",
+    title: "Unified /v1/ Cloud API",
     body: "One OpenAI-compatible gateway under /v1/ covering chat, embeddings, audio, images, search, Kai decisions, and tools.",
     href: "https://hanzo.ai/api",
     cta: "View API",
   },
   {
-    label: "OPEN CORE",
-    title: "MIT / Apache-2.0 Core",
-    body: "Open specifications, auditable runtimes, local-first storage, and zero proprietary lock-in.",
+    label: `${PLATFORM_METRICS.hipsCount} HIPS · CHAIN ${PLATFORM_METRICS.chainId}`,
+    title: "Open Specs & Hanzo Network",
+    body: `${PLATFORM_METRICS.hipsCount} published HIPs, MIT / Apache-2.0 open core, local-first storage, and sovereign settlement on Hanzo Chain (Chain ID ${PLATFORM_METRICS.chainId}).`,
     href: "https://hips.hanzo.ai",
-    cta: "Browse HIPs",
+    cta: "Browse 369 HIPs",
   },
 ] as const;
 
@@ -138,19 +138,19 @@ const FAQS = [
   },
   {
     q: "How does the /beta progressive unlock work?",
-    a: "Visit hanzo.app/beta to join. You start with access to live apps, pick your first 3 beta apps to unlock immediately, and unlock +1 additional beta app every day as you explore, test, and share feedback. Founders Edition holders receive priority entry.",
+    a: `Visit hanzo.app/beta to join. You start with access to the ${LIVE_APPS_COUNT} live apps, pick your first 3 beta apps to unlock immediately, and unlock +1 additional beta app every day as you explore, test, and share feedback. Founders Edition holders receive priority entry.`,
   },
   {
     q: "Can I run Hanzo apps without paying recurring cloud fees?",
     a: "Yes. Hanzo apps support local-first workflows and local open-weight models (including Zen models or your own local endpoints). You only pay Hanzo Cloud if you choose to use metered hosted AI inference, hosted compute, hosted storage, or paid add-ons.",
   },
   {
-    q: "Does the Founders Edition cover commercial work?",
-    a: "Yes. Your $99 Founders Edition license covers one named user for both personal and commercial use. If you later add colleagues to an organization, additional seats are billed separately.",
+    q: "What is the difference between hanzo.ai and sensei.group?",
+    a: "hanzo.ai is the Open Intelligence Platform — building Hanzo OS, all 99 first-party applications, 369 open HIP specifications, Zen open-weight models, and cloud infrastructure. sensei.group is our separate Agency & Growth Studio for bespoke product engineering, growth campaigns, and enterprise creative services.",
   },
   {
-    q: "Where can I inspect the specs and architecture for every app?",
-    a: "Every single one of the 99 applications maps to a canonical Hanzo Improvement Proposal (HIP) published at hips.hanzo.ai, built on the unified cross-platform design system (HIP-0504) and native Google A2UI 1.0 Generative UI protocol (HIP-1415).",
+    q: "Where can I inspect the specs or contribute as a Co-Scientist?",
+    a: `All ${PLATFORM_METRICS.hipsCount} Hanzo Improvement Proposals (HIPs) — including every one of the 99 applications, the cross-platform design system (HIP-0504), and native A2UI 1.0 (HIP-1415) — are published at hips.hanzo.ai. Visit hanzo.ai/contribute to participate as a Co-Scientist.`,
   },
 ] as const;
 
@@ -176,6 +176,14 @@ const OneLanding: React.FC = () => {
   );
   const openAppUrl = useMemo(
     () => buildHanzoAppUrl("/", attribution),
+    [attribution],
+  );
+  const contributeUrl = useMemo(
+    () =>
+      decorateUrl(CO_CREATION_PROGRAM.contributeUrl, attribution, {
+        utm_source: "hanzo.one",
+        utm_campaign: "cyber-monday-founders",
+      }),
     [attribution],
   );
   const downloadUrl = useMemo(
@@ -252,7 +260,10 @@ const OneLanding: React.FC = () => {
               99 Apps
             </a>
             <a href="#beta" className="transition-colors hover:text-[#fafafa]">
-              Beta Game
+              Beta
+            </a>
+            <a href="#contribute" className="transition-colors hover:text-[#fafafa]">
+              Co-Scientist
             </a>
             <a href="#pricing" className="transition-colors hover:text-[#fafafa]">
               Pricing
@@ -317,7 +328,14 @@ const OneLanding: React.FC = () => {
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 hover:text-[#fafafa]"
               >
-                Beta Game
+                Beta
+              </a>
+              <a
+                href="#contribute"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 hover:text-[#fafafa]"
+              >
+                Co-Scientist
               </a>
               <a
                 href="#pricing"
@@ -360,7 +378,7 @@ const OneLanding: React.FC = () => {
         <section className="py-20 sm:py-28 lg:py-32">
           <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-[#18181b] px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-300">
-              CYBER MONDAY · FOUNDERS EDITION
+              OPEN INTELLIGENCE OS · FOUNDERS EDITION
             </div>
 
             <h1 className="mt-8 text-5xl font-bold tracking-[-0.035em] text-[#fafafa] sm:text-6xl lg:text-7xl leading-[1.04]">
@@ -368,10 +386,10 @@ const OneLanding: React.FC = () => {
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-              Open Intelligence. One platform. Everything you do. Buy once for
-              lifetime access to every first-party Hanzo app as released —
-              powered by native Generative UI (A2UI 1.0) and your own models or
-              Hanzo Cloud.
+              Open Intelligence OS. One platform. Everything you do. Buy once
+              for lifetime access to every first-party Hanzo app as released —
+              powered by native Generative UI (A2UI 1.0) and your own local
+              models or Hanzo Cloud.
             </p>
 
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -395,23 +413,37 @@ const OneLanding: React.FC = () => {
             </div>
 
             <p className="mx-auto mt-5 max-w-xl text-xs leading-relaxed text-zinc-500">
-              One-time payment. Named-user personal &amp; commercial license.
-              Applications as released; metered inference, compute &amp; storage
-              billed separately.
+              {LIVE_APPS_COUNT} Live · {BETA_APPS_COUNT} Beta. One-time payment.
+              Named-user personal &amp; commercial license. Applications as
+              released; metered inference, compute &amp; storage billed
+              separately.
             </p>
 
-            {/* Hairline Proof Metrics */}
-            <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-800/80 sm:grid-cols-4">
+            {/* Canonical Launch Stats Bar */}
+            <div
+              aria-label="Open Intelligence OS metrics"
+              className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-800/80 sm:grid-cols-5"
+            >
               {[
-                { value: `${CATALOG_APPS.length}`, label: "First-party apps" },
-                { value: `${CATALOG_SUITES.length}`, label: "Integrated suites" },
+                { value: `${PLATFORM_METRICS.hipsCount}`, label: "HIPs" },
+                { value: `${CATALOG_APPS.length}`, label: "Applications" },
+                { value: `${CATALOG_SUITES.length}`, label: "Suites" },
                 {
                   value: `${LIVE_APPS_COUNT} / ${BETA_APPS_COUNT}`,
-                  label: "Live now / Beta",
+                  label: "Live / Beta",
                 },
-                { value: "$99", label: "One-time Founders" },
+                {
+                  value: `${PLATFORM_METRICS.chainId}`,
+                  label: "Chain ID",
+                  spanMobile: true,
+                },
               ].map((stat) => (
-                <div key={stat.label} className="bg-[#18181b] px-4 py-5">
+                <div
+                  key={stat.label}
+                  className={`bg-[#18181b] px-4 py-5 ${
+                    stat.spanMobile ? "col-span-2 sm:col-span-1" : ""
+                  }`}
+                >
                   <div className="font-mono text-xl font-semibold text-[#fafafa] sm:text-2xl">
                     {stat.value}
                   </div>
@@ -481,6 +513,84 @@ const OneLanding: React.FC = () => {
           </div>
         </section>
 
+        {/* Co-Scientist Co-Creation Section */}
+        <section
+          id="contribute"
+          className="border-t border-zinc-800/80 py-20 sm:py-24"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="rounded-2xl border border-zinc-800/90 bg-[#18181b] p-8 sm:p-10">
+              <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                <div className="max-w-2xl">
+                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
+                    Co-Scientist Program · Open Intelligence
+                  </p>
+                  <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#fafafa] sm:text-4xl leading-tight">
+                    {CO_CREATION_PROGRAM.tagline}
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+                    Every application in Hanzo OS is specified in the open across{" "}
+                    {PLATFORM_METRICS.hipsCount} HIPs. Join as a{" "}
+                    {CO_CREATION_PROGRAM.role} to propose features, refine
+                    standards, report bugs, improve models, and help shape all{" "}
+                    {CATALOG_APPS.length} applications.
+                  </p>
+                </div>
+
+                <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
+                  <a
+                    href={contributeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      handleLinkClick(
+                        "co-scientist-contribute",
+                        "co-scientist",
+                        contributeUrl,
+                      )
+                    }
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#fafafa] px-5 text-sm font-semibold text-[#09090b] transition-colors hover:bg-zinc-200"
+                  >
+                    Become a Co-Scientist
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="https://hips.hanzo.ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      handleLinkClick(
+                        "co-scientist-hips",
+                        "co-scientist",
+                        "https://hips.hanzo.ai",
+                      )
+                    }
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-transparent px-5 text-sm font-medium text-[#fafafa] transition-colors hover:border-zinc-500 hover:bg-zinc-900"
+                  >
+                    Read 369 HIPs
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-2 border-t border-zinc-800/80 pt-6">
+                {CO_CREATION_PROGRAM.contributionTypes.map((type) => (
+                  <span
+                    key={type}
+                    className="rounded-md border border-zinc-800 bg-[#09090b] px-2.5 py-1 font-mono text-[11px] text-zinc-300"
+                  >
+                    {type}
+                  </span>
+                ))}
+              </div>
+
+              <p className="mt-4 text-[11px] leading-relaxed text-zinc-500">
+                {CO_CREATION_PROGRAM.disclosure}
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Transparent Economics & Comparison */}
         <section
           id="pricing"
@@ -522,7 +632,7 @@ const OneLanding: React.FC = () => {
                   </p>
                   <ul className="mt-6 space-y-2.5 text-xs text-zinc-300">
                     {[
-                      "Free-tier live apps on hanzo.app",
+                      `Free-tier access across ${LIVE_APPS_COUNT} live apps on hanzo.app`,
                       "Bring your own local models (Zen / Enso)",
                       "Standard 99-app Beta waitlist",
                       "MIT / Apache-2.0 open core",
@@ -557,7 +667,7 @@ const OneLanding: React.FC = () => {
                       Founders Edition
                     </span>
                     <span className="rounded-full border border-zinc-700 bg-zinc-900 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-zinc-200">
-                      Cyber Monday
+                      Limited Offer
                     </span>
                   </div>
                   <div className="mt-3 flex items-baseline gap-2">
@@ -691,7 +801,8 @@ const OneLanding: React.FC = () => {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-2xl">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
-                Open Architecture
+                Open Architecture · {PLATFORM_METRICS.hipsCount} HIPs · Chain ID{" "}
+                {PLATFORM_METRICS.chainId}
               </p>
               <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#fafafa] sm:text-4xl leading-tight">
                 Built on open standards from silicon to interface
@@ -815,57 +926,137 @@ const OneLanding: React.FC = () => {
         </section>
       </main>
 
-      {/* Clean Monochrome Footer */}
-      <footer className="border-t border-zinc-800/80 py-12">
+      {/* Clean Monochrome Footer with Platform vs Agency Clarity */}
+      <footer className="border-t border-zinc-800/80 py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-            <div className="flex items-center gap-3">
-              <img
-                src="/logo.svg"
-                alt="Hanzo"
-                className="h-5 w-5"
-                width={20}
-                height={20}
-              />
-              <div>
-                <div className="font-mono text-sm font-medium text-[#fafafa]">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+            {/* Brand & Architecture Summary */}
+            <div className="md:col-span-5">
+              <div className="flex items-center gap-3">
+                <img
+                  src="/logo.svg"
+                  alt="Hanzo"
+                  className="h-5 w-5"
+                  width={20}
+                  height={20}
+                />
+                <span className="font-mono text-sm font-medium text-[#fafafa]">
                   hanzo.one
+                </span>
+              </div>
+              <p className="mt-3 max-w-sm text-xs leading-relaxed text-zinc-400">
+                Open Intelligence OS. {PLATFORM_METRICS.hipsCount} HIPs ·{" "}
+                {CATALOG_APPS.length} Applications ({LIVE_APPS_COUNT} Live /{" "}
+                {BETA_APPS_COUNT} Beta) · {CATALOG_SUITES.length} Suites · Chain
+                ID {PLATFORM_METRICS.chainId}.
+              </p>
+              <p className="mt-2 font-mono text-[11px] text-zinc-500">
+                {CO_CREATION_PROGRAM.tagline}
+              </p>
+            </div>
+
+            {/* Platform vs Agency Clarity */}
+            <div className="md:col-span-4">
+              <div className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                Platform &amp; Agency
+              </div>
+              <div className="mt-3 space-y-2.5 text-xs">
+                <div>
+                  <a
+                    href="https://hanzo.ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      handleLinkClick("footer-hanzo-ai", "footer", "https://hanzo.ai")
+                    }
+                    className="font-medium text-[#fafafa] transition-colors hover:text-zinc-300"
+                  >
+                    hanzo.ai
+                  </a>
+                  <span className="text-zinc-500">
+                    {" "}
+                    — Open Intelligence Platform
+                  </span>
                 </div>
-                <div className="text-xs text-zinc-500">
-                  Hanzo AI · Open Intelligence. One platform.
+                <div>
+                  <a
+                    href="https://sensei.group"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      handleLinkClick(
+                        "footer-sensei-group",
+                        "footer",
+                        "https://sensei.group",
+                      )
+                    }
+                    className="font-medium text-[#fafafa] transition-colors hover:text-zinc-300"
+                  >
+                    sensei.group
+                  </a>
+                  <span className="text-zinc-500">
+                    {" "}
+                    — Agency &amp; Growth Studio
+                  </span>
+                </div>
+                <div>
+                  <a
+                    href={contributeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      handleLinkClick(
+                        "footer-contribute",
+                        "footer",
+                        contributeUrl,
+                      )
+                    }
+                    className="font-medium text-[#fafafa] transition-colors hover:text-zinc-300"
+                  >
+                    hanzo.ai/contribute
+                  </a>
+                  <span className="text-zinc-500">
+                    {" "}
+                    — Co-Scientist Program
+                  </span>
                 </div>
               </div>
             </div>
 
-            <nav
-              aria-label="Footer links"
-              className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-zinc-400"
-            >
-              {[
-                { label: "hanzo.ai", href: "https://hanzo.ai" },
-                { label: "hanzo.app", href: openAppUrl },
-                { label: "ui.hanzo.ai", href: "https://ui.hanzo.ai" },
-                { label: "hips.hanzo.ai", href: "https://hips.hanzo.ai" },
-                { label: "Download", href: downloadUrl },
-                { label: "Pricing", href: pricingUrl },
-              ].map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    handleLinkClick(`footer-${link.label}`, "footer", link.href)
-                  }
-                  className="transition-colors hover:text-[#fafafa]"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
+            {/* Canonical Ecosystem Links */}
+            <div className="md:col-span-3">
+              <div className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                Ecosystem
+              </div>
+              <nav
+                aria-label="Footer links"
+                className="mt-3 flex flex-col gap-2 text-xs text-zinc-400"
+              >
+                {[
+                  { label: "hanzo.app", href: openAppUrl },
+                  { label: "hips.hanzo.ai", href: "https://hips.hanzo.ai" },
+                  { label: "ui.hanzo.ai", href: "https://ui.hanzo.ai" },
+                  { label: "Download", href: downloadUrl },
+                  { label: "Pricing", href: pricingUrl },
+                ].map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      handleLinkClick(`footer-${link.label}`, "footer", link.href)
+                    }
+                    className="transition-colors hover:text-[#fafafa]"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
           </div>
 
-          <div className="mt-8 flex flex-col justify-between gap-2 border-t border-zinc-800/80 pt-6 text-xs text-zinc-500 sm:flex-row">
+          <div className="mt-10 flex flex-col justify-between gap-2 border-t border-zinc-800/80 pt-6 text-xs text-zinc-500 sm:flex-row">
             <span>© {new Date().getFullYear()} Hanzo AI Inc.</span>
             <span>
               Founders Edition: $99 one-time · named-user personal &amp;

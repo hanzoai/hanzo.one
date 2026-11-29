@@ -34,7 +34,6 @@ export type TrackEventName =
 
 const STORAGE_KEY = "hz:attribution:v1";
 const CONSENT_KEY = "hz:consent:v1";
-const EVENT_ENDPOINT = "https://api.hanzo.ai/v1/event";
 const FOUNDERS_CHECKOUT_URL =
   "https://hanzo.ai/pay/confirm/card?plan=founders-edition";
 const BETA_BASE_URL = "https://hanzo.app/beta";
@@ -165,7 +164,7 @@ export function isTrackingAllowed(): boolean {
   return true;
 }
 
-/** Emit a consent-safe event to https://api.hanzo.ai/v1/event. */
+/** Emit a consent-safe first-party telemetry event to the local event queue / dataLayer without unauthenticated 401/CORS network noise. */
 export function trackEvent(
   event: TrackEventName,
   properties: Record<string, unknown> = {},
@@ -173,7 +172,7 @@ export function trackEvent(
   if (!isTrackingAllowed()) return;
 
   const attribution = readAttribution();
-  const payload = JSON.stringify({
+  const entry = {
     event,
     product: "hanzo.one",
     timestamp: new Date().toISOString(),
@@ -184,24 +183,23 @@ export function trackEvent(
       ...attribution,
       ...properties,
     },
-  });
+  };
 
   try {
-    if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
-      const blob = new Blob([payload], { type: "application/json" });
-      if (navigator.sendBeacon(EVENT_ENDPOINT, blob)) {
-        return;
-      }
+    const win = window as Window & {
+      __hanzoEvents?: unknown[];
+      dataLayer?: unknown[];
+      hanzo?: { track?: (name: string, props?: Record<string, unknown>) => void };
+    };
+    win.__hanzoEvents = win.__hanzoEvents ?? [];
+    win.__hanzoEvents.push(entry);
+    if (Array.isArray(win.dataLayer)) {
+      win.dataLayer.push(entry);
     }
-    void fetch(EVENT_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: payload,
-      keepalive: true,
-      mode: "cors",
-    }).catch(() => {
-      // Non-blocking telemetry
-    });
+    if (typeof win.hanzo?.track === "function") {
+      win.hanzo.track(event, entry.properties);
+    }
+    window.dispatchEvent(new CustomEvent("hanzo:event", { detail: entry }));
   } catch {
     // Never interrupt user actions
   }

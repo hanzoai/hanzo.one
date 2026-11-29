@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@hanzo/products':
+        specifier: ^0.3.0
+        version: 0.3.0(react@19.2.8)
       '@hookform/resolvers':
         specifier: ^5.9.1
         version: 5.9.1(@standard-schema/spec@1.1.0)(react-hook-form@7.89.0(@types/react@19.2.18)(react@19.2.8))(zod@4.6.5)
@@ -385,6 +388,17 @@ packages:
 
   '@floating-ui/utils@0.2.9':
     resolution: {integrity: sha512-MDWhGtE+eHw5JW7lq4qhc5yRLS11ERl1c7Z6Xd0a58DozHES6EnNNwUWbMiG4J9Cgj053Bhk8zvlhFYKVhULwg==}
+
+  '@hanzo/products@0.3.0':
+    resolution: {integrity: sha512-9SD9K3jKPhanZRs3QmuItbNMDzaOfeKWRMMOecz9y/4yivto7U2y12ztY1sMy+k/a4vIpR2VahN0OJchv/+Exg==}
+    peerDependencies:
+      '@hanzogui/lucide-icons-2': ^8.3.5
+      react: '>=19.2.8'
+    peerDependenciesMeta:
+      '@hanzogui/lucide-icons-2':
+        optional: true
+      react:
+        optional: true
 
   '@hookform/resolvers@5.9.1':
     resolution: {integrity: sha512-7b7vsbraJxKgjVSA1Nur9tLwj539WGJUBLA7QNvXnFoT2pM5Z7G+6rlukk4B2/QrTZy6huRtH6wKeESPKuIr6w==}
@@ -3170,6 +3184,10 @@ snapshots:
       react-dom: 19.2.8(react@19.2.8)
 
   '@floating-ui/utils@0.2.9': {}
+
+  '@hanzo/products@0.3.0(react@19.2.8)':
+    optionalDependencies:
+      react: 19.2.8
 
   '@hookform/resolvers@5.9.1(@standard-schema/spec@1.1.0)(react-hook-form@7.89.0(@types/react@19.2.18)(react@19.2.8))(zod@4.6.5)':
     dependencies:

@@ -1,35 +1,51 @@
-# Hanzo One
+# Hanzo One — Open Intelligence OS
 
-> Global landing page for the Hanzo 99-App Founders Edition (`99 apps. $99. For life.`).
+> Global launch page for the Hanzo Open Intelligence OS and the 99-App Founders Edition (`99 apps. $99. For life.`). Made for you. Built with you.
+
+## Platform Metrics
+- **Specifications:** 369 HIPs (`https://hips.hanzo.ai`)
+- **Applications:** 99 first-party apps across 11 suites (9 apps per suite) with 99 unique first-party SVG icons (`@hanzo/products/app-icons`)
+- **Verified Availability (2026-11-29):** 10 Live / 89 Beta
+- **Network:** Hanzo Chain — Chain ID `36963`
 
 ## Founders Edition Offer
 - **Price:** $99 one-time
 - **Scope:** Named-user lifetime access to Hanzo first-party applications as released (personal and commercial use).
 - **Excludes (billed separately):** Metered AI inference, hosted compute, hosted storage, third-party services, and additional seats.
-- **Beta Access:** Priority access to the 99-app progressive Beta at https://hanzo.app/beta (pick your first 3 beta apps, then unlock +1/day).
+- **Beta Access:** Priority access to the 99-app progressive Beta at https://hanzo.app/beta (start with all 10 live apps, pick your first 3 beta apps, then unlock +1/day).
 - **Checkout:** https://hanzo.ai/pay/confirm/card?plan=founders-edition
 
 ## 99-App Catalog (11 Suites x 9 Apps)
-Grounded in `hanzoai/hips/app-catalog.json`:
-- Intelligence (9)
-- Office (9)
-- Personal (9)
-- Design & Photography (9)
-- Film & Music (9)
-- Development (9)
-- Automation (9)
-- Sales & Commerce (9)
-- Business Operations (9)
-- Finance & Analytics (9)
-- Science & Engineering (9)
+Grounded in `hanzoai/hips/app-marketing-catalog.json`:
+1. **Intelligence (9):** Think further. Know more. Do anything.
+2. **Office (9):** Great ideas deserve great tools.
+3. **Personal (9):** More life. Less busywork.
+4. **Design & Photography (9):** Imagination has no limits.
+5. **Film & Music (9):** Make something worth experiencing.
+6. **Development (9):** Build anything. Deploy anywhere.
+7. **Automation (9):** Make intelligence work for you.
+8. **Sales & Commerce (9):** Build better relationships. Grow better businesses.
+9. **Business Operations (9):** Great minds. Working together.
+10. **Finance & Analytics (9):** Clarity changes everything.
+11. **Science & Engineering (9):** Discover what comes next.
 
-20 apps are live across Hanzo hosts today; 79 are rolling out through the progressive Beta.
+10 apps are live today (`chat`, `bot`, `studio`, `design`, `dev`, `terminal`, `flow`, `team`, `research`, `science`); 89 are rolling out through the progressive Beta.
+
+## Co-Scientist Program — Made for you. Built with you.
+- **Participate:** https://hanzo.ai/contribute
+- **Disclosure:** Participation is optional, does not grant arbitrary repository write access, and carries no guaranteed compensation without an approved funded program and an accepted deliverable.
+
+## Platform vs Agency Clarity
+- **Hanzo (`https://hanzo.ai`):** Open Intelligence Platform — Hanzo OS, 99 first-party applications, 369 HIPs, Zen models, and cloud infrastructure.
+- **Sensei Group (`https://sensei.group`):** Agency & Growth Studio — separate agency for product design, growth, and enterprise implementation.
 
 ## Canonical Links
-- Website: https://hanzo.one
-- Platform: https://hanzo.ai
-- Workspace & Beta: https://hanzo.app/beta
+- Launch Page: https://hanzo.one
+- Open Intelligence Platform: https://hanzo.ai
+- Agency & Growth Studio: https://sensei.group
+- Co-Scientist Program: https://hanzo.ai/contribute
+- Workspace & Progressive Beta: https://hanzo.app/beta
+- Specifications (369 HIPs & A2UI 1.0 HIP-1415): https://hips.hanzo.ai
 - Design System (HIP-0504): https://ui.hanzo.ai
-- Specifications (HIPs & A2UI 1.0 HIP-1415): https://hips.hanzo.ai
 - Downloads: https://hanzo.ai/download
 - Cloud Pricing: https://hanzo.ai/pricing
