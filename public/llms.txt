@@ -1,32 +1,35 @@
 # Hanzo One
 
-> Unified portal for all Hanzo AI products and services.
+> Global landing page for the Hanzo 99-App Founders Edition (`99 apps. $99. For life.`).
 
-## About
-Hanzo One is the single entry point for the entire Hanzo AI ecosystem. It provides unified access to all Hanzo products including the AI platform, cloud infrastructure, developer tools, blockchain services, and enterprise solutions. Users can discover, access, and manage all Hanzo services from one place with a single account.
+## Founders Edition Offer
+- **Price:** $99 one-time
+- **Scope:** Named-user lifetime access to Hanzo first-party applications as released (personal and commercial use).
+- **Excludes (billed separately):** Metered AI inference, hosted compute, hosted storage, third-party services, and additional seats.
+- **Beta Access:** Priority access to the 99-app progressive Beta at https://hanzo.app/beta (pick your first 3 beta apps, then unlock +1/day).
+- **Checkout:** https://hanzo.ai/pay/confirm/card?plan=founders-edition
 
-## Key Features
-- Unified dashboard for all Hanzo products
-- Single sign-on across the Hanzo ecosystem
-- Product discovery and onboarding
-- Centralized billing and subscription management
-- Cross-product integrations and workflows
-- Personalized recommendations based on usage
-- Quick-start templates and tutorials
+## 99-App Catalog (11 Suites x 9 Apps)
+Grounded in `hanzoai/hips/app-catalog.json`:
+- Intelligence (9)
+- Office (9)
+- Personal (9)
+- Design & Photography (9)
+- Film & Music (9)
+- Development (9)
+- Automation (9)
+- Sales & Commerce (9)
+- Business Operations (9)
+- Finance & Analytics (9)
+- Science & Engineering (9)
 
-## Hanzo Products
-- [Hanzo AI](https://hanzo.ai) - AI platform and foundation models
-- [Hanzo App](https://app.hanzo.ai) - Web dashboard
-- [Hanzo Dev](https://dev.hanzo.ai) - AI coding assistant
-- [Hanzo CLI](https://hanzo.sh) - Command-line tools
-- [Hanzo Network](https://hanzo.network) - Decentralized compute
-- [Hanzo ID](https://hanzo.id) - Identity and authentication
-- [Hanzo Industries](https://hanzo.industries) - Enterprise solutions
+20 apps are live across Hanzo hosts today; 79 are rolling out through the progressive Beta.
 
-## Links
-- [Website](https://hanzo.one)
-- [Hanzo AI](https://hanzo.ai)
-- [Documentation](https://docs.hanzo.ai)
-
-## Contact
-- Support: support@hanzo.ai
+## Canonical Links
+- Website: https://hanzo.one
+- Platform: https://hanzo.ai
+- Workspace & Beta: https://hanzo.app/beta
+- Design System (HIP-0504): https://ui.hanzo.ai
+- Specifications (HIPs & A2UI 1.0 HIP-1415): https://hips.hanzo.ai
+- Downloads: https://hanzo.ai/download
+- Cloud Pricing: https://hanzo.ai/pricing

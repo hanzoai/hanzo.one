@@ -102,4 +102,17 @@ const UnifiedAISection = () => {
             <div className="mt-10">
               <Link 
                 to="/platform" 
-                className="inline-flex items-center text-purple-400 hover:text-purple
+                className="inline-flex items-center text-purple-400 hover:text-purple-300 font-medium"
+              >
+                Explore the platform
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default UnifiedAISection;

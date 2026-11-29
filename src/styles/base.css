@@ -4,28 +4,28 @@
 @tailwind utilities;
 
 @layer base {
-  /* Dark mode (default) */
+  /* Dark mode (default — monochrome #09090b canvas, #18181b card, #fafafa ink) */
   :root {
     /* Base colors */
-    --background: #000000;
-    --foreground: #ffffff;
-    --card: #0f0f0f;
-    --card-foreground: #ffffff;
-    --popover: #0f0f0f;
-    --popover-foreground: #ffffff;
-    --primary: #3552F2;
-    --primary-foreground: #ffffff;
-    --secondary: #1d1d1d;
-    --secondary-foreground: #ffffff;
-    --muted: #222222;
-    --muted-foreground: #a3a3a3;
-    --accent: #1d1d1d;
-    --accent-foreground: #ffffff;
+    --background: #09090b;
+    --foreground: #fafafa;
+    --card: #18181b;
+    --card-foreground: #fafafa;
+    --popover: #18181b;
+    --popover-foreground: #fafafa;
+    --primary: #fafafa;
+    --primary-foreground: #09090b;
+    --secondary: #18181b;
+    --secondary-foreground: #fafafa;
+    --muted: #18181b;
+    --muted-foreground: #a1a1aa;
+    --accent: #27272a;
+    --accent-foreground: #fafafa;
     --destructive: #ef4444;
-    --destructive-foreground: #ffffff;
-    --border: #2e2e2e;
-    --input: #2e2e2e;
-    --ring: #3552F2;
+    --destructive-foreground: #fafafa;
+    --border: #27272a;
+    --input: #27272a;
+    --ring: #fafafa;
     /* ... keep existing code (CSS variables for colors) */
     --radius: 0.5rem;
     
